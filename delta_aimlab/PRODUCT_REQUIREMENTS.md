@@ -1,73 +1,85 @@
 # Delta AimLab — Product Requirements (iOS First)
 
-## Product definition
-A no-advertising, iOS-first, Delta Force Mobile-specific training and analysis companion. This is not a generic aim trainer and must not ship generic placeholder weapons, maps, recoil curves, or invented "optimal" settings.
+## Correct product definition
+Build a standalone, offline, single-player tactical FPS training game for iPhone, modeled specifically around the handling, weapon ecosystem, map knowledge, and combat-training needs of Delta Force Mobile. The player launches the app and directly plays in first person. This is NOT a video-analysis companion, not a screen-overlay helper, and not a generic aim trainer.
+
+The product is an original training game, not a modified or repackaged Delta Force client. Use verified Delta Force Mobile gameplay facts and data where lawfully available. Do not copy proprietary source code, extract game assets, redistribute protected models/audio/UI, or reproduce protected maps/assets wholesale without permission. Recreate training spaces and scenarios with original assets and legally usable references.
 
 ## Non-negotiable requirements
-- No advertisements, sponsored placements, affiliate links, ad SDKs, tracking-based monetization, or promotional banners. No ads in any screen, report, or notification.
-- Use Delta Force Mobile's actual weapon, attachment, optic, ammunition, map, mode, and point-of-interest taxonomy. Keep PC data separate; never silently mix PC and mobile values.
-- Data must be season/build/region/platform scoped. Every record carries source URL, capture date, game build/season, region, platform (iOS/Android), verification method, confidence, and review state.
-- Never label community or inferred data as official. Show provenance and mark unverified values as pending.
-- No game memory reading, code injection, anti-cheat bypass, input automation, or control of live matches. Analyze user-imported screenshots/videos or explicitly authorized capture only.
-- Offline-first. Core practice, saved profiles, analysis, and history work without network.
+- Absolutely no ads: no ad SDK, sponsored placement, affiliate links, promotional banners, ad tracking, or advertising network requests.
+- iOS first. Design for touch controls and current iPhone hardware. Keep the simulation architecture portable for Android later.
+- Fully playable single-player experience; core training and saved progress work offline.
+- Use Delta Force Mobile-specific weapon names, categories, attachments, optics, firing modes, maps, modes, and gameplay values only when verified for the correct mobile region/build/season. Never silently substitute PC values.
+- Every sourced gameplay value records source URL, capture date, region, platform, game build/season, verification method, confidence, and status. Unverified values remain clearly marked; do not invent optimal values.
+- No connection to live Delta Force matches, no game memory reading, code injection, anti-cheat bypass, or automation of the original game.
+- Respect intellectual property, source terms, licenses, and rate limits. Do not redistribute proprietary game assets without permission.
 
-## Core training capabilities
-1. **Recoil / trajectory analysis**
-   - Extract shot impacts from target-wall screenshots or video frames; calibrate target plane and scale where possible.
-   - Plot per-shot impact coordinates, vertical climb, horizontal drift, grouping ellipse, dispersion, first-shot deviation, burst-to-burst variance, and recovery.
-   - Separate weapon base behavior from attachment, ammo, optic, stance, distance, and firing-mode effects.
-   - Compare measured player compensation against the weapon's observed recoil path. Do not claim exact hidden recoil values unless directly measured or sourced.
-2. **Position / 身位 analysis**
-   - From user-provided footage or stills, identify standing/crouching/prone state when visible, left/right peek, shoulder exposure, head/torso exposure, cover edge, distance to cover, angle to threat, and time exposed.
-   - Provide a frame-by-frame exposure timeline and annotated review snapshots.
-   - Distinguish measurable visual observations from tactical interpretation; give confidence and allow correction.
-   - Avoid claiming exact hitbox or enemy line-of-sight where occluded or not inferable.
-3. **Delta Force Mobile-specific practice**
-   - Training presets mapped to actual game weapons, attachments, optics, firing modes, and ranges.
-   - Scenario presets mapped to actual game maps and named locations/lanes/cover positions, versioned by season.
-   - Practice drills: recoil control, burst discipline, tracking, target transition, peek timing, stance transitions, and distance-specific engagement.
-4. **Personal optimization**
-   - Store device model, refresh rate, touch sampling when known, control layout, sensitivity values, ADS/hip-fire settings, gyro settings, weapon build, and game version.
-   - Compare repeated trials; rank settings only after minimum sample thresholds and repeatability checks. Report confidence intervals and avoid overfitting to one session.
+## Player experience — direct play, not video upload
+1. Launch directly into a playable first-person training environment.
+2. Touch joystick movement, swipe-to-look, aim, fire, reload, weapon switch, optic/ADS, crouch, prone, jump/vault where appropriate, and left/right lean/peek.
+3. Select a Delta Force Mobile weapon and verified attachment build before entering the range.
+4. Train against stationary, moving, reactive, and timed targets; add controlled AI opponents/bots for tactical drills.
+5. Run repeatable drills in original training spaces inspired by the tactical geometry and engagement distances of Delta Force Mobile maps.
+6. The game itself records every shot, hit/miss, aim movement, stance transition, peek, exposure interval, range, and target response. No video upload is required.
 
-## iOS UX priority
-- First screen: choose mode (烽火地带 / 全面战场), weapon, build, map, location, range, and drill.
-- Training screen: clean full-screen target range with no ads or unrelated content.
-- Analysis screen: recoil path overlay, grouping map, body-position/exposure timeline, and before/after comparison.
-- Library: actual Delta Force Mobile catalog with season/platform filters and source/verification badges.
-- History: trials, settings snapshots, trend charts, export.
-- Import: Photos/files video and screenshot import. Do not assume iOS can freely capture another app's screen in the background; validate ReplayKit/system constraints and provide import as the reliable path.
+## Real-time recoil and trajectory analysis
+- Simulate each supported mobile weapon's verified recoil behavior, spread, rate of fire, projectile/impact behavior, and attachment effects.
+- Record per-shot impact coordinates and time; compute vertical climb, horizontal drift, grouping ellipse, dispersion, first-shot deviation, burst variance, recovery, and player compensation.
+- Display a live or post-drill trajectory trace and explain where player input diverged from the measured weapon pattern.
+- Keep measured in-game observations distinct from sourced game stats and from simulation approximations.
+- Calibrate simulated recoil against repeatable reference tests. Do not claim exact equivalence until validated.
+
+## Real-time stance, peek, and exposure analysis
+- Track the player's own stance (standing/crouching/prone), left/right peek, movement, cover relationship, visible body exposure, time exposed, and firing accuracy while exposed.
+- Score cover discipline, peek duration, re-peek repetition, exposure-to-hit ratio, and target acquisition after a peek.
+- Use the game's own geometry and character rig to calculate exposure in the simulation. Clearly label tactical scores as training metrics, not claims about the original game's hidden hitboxes.
+- Include drills for shoulder/angle management, stance changes, cover transitions, and firing from cover.
+
+## Delta Force Mobile-specific content
+- Weapon library: actual mobile weapon catalogue, class, firing modes, verified stats, and version history.
+- Gunsmith: actual mobile attachments, optics, ammunition and legal combinations, with build comparison.
+- Maps: actual mobile map names, modes, named regions, routes, cover types, engagement lanes, and distance bands, with platform/season provenance.
+- Scenarios: map-specific training exercises for close, medium, and long range; recoil control; burst discipline; tracking; target transition; peek timing; and movement-to-fire.
+- Keep Warfare and Operations data separated where their balance/rules differ. Keep regional/mobile build differences explicit.
+
+## iOS screen and controls
+- Landscape-first first-person gameplay; responsive touch layout and adjustable HUD.
+- Customizable joystick, fire/ADS/reload buttons, sensitivity, gyro, ADS multiplier, and button layout.
+- Training pause panel, weapon/build selection, drill selector, and result panel.
+- No webview ads or promotional content. Offline-first local profile and trial history.
+- Use original, optimized assets and a rendering pipeline appropriate for iPhone thermal and memory limits.
 
 ## Data model
-Use separate entities for Weapon, Attachment, Optic, Ammo, WeaponBuild, Map, MapLocation, RangePreset, RecoilObservation, PositionObservation, DeviceProfile, SensitivityProfile, TrainingTrial, and SourceRecord.
-All gameplay data must include platform, region, game_build, season, source_record_id, observed_at, verification_state, and confidence where applicable.
-Keep raw source snapshots immutable; normalize into versioned records. Never overwrite a prior season's data.
+Weapon, Attachment, Optic, Ammo, WeaponBuild, Map, MapRegion, EngagementLane, CoverPoint, DrillScenario, AIProfile, RecoilProfile, DeviceProfile, ControlProfile, SensitivityProfile, ShotEvent, AimSample, StanceEvent, ExposureEvent, TrainingRun, SourceRecord.
+All sourced gameplay data must include platform, region, game_build, season, source_record_id, observed_at, verification_state, and confidence where applicable. Preserve immutable source snapshots and versioned normalized records.
 
 ## Data sourcing and validation
-- Prefer official in-game inspection, official patch notes, and official publisher material.
-- Community databases can be used as secondary references only, with explicit attribution and independent in-game verification before marking validated.
-- Candidate reference sources identified during initial research:
-  - DFTTK weapon/build/ballistics reference: https://dfttk.com/demolition/library and https://dfttk.com/demolition/builder
-  - DFLoadout map points reference: https://dfloadout.gg/zh
-  - Official App Store game listing: https://apps.apple.com/cn/app/id1642894547
-  - TapTap training-range guide (stance and weapon testing context): https://www.taptap.cn/moment/555488055432054519?group_id=531928
-- These sources are discovery leads, not blanket proof that all data is current or specific to the mobile build. Validate game version, region, and mobile/PC parity before import.
-- Respect source terms, licenses, copyright, and rate limits. Do not redistribute proprietary game art or assets without permission.
+- Prefer official mobile in-game inspection, official mobile patch notes, and publisher materials.
+- Use community databases as secondary discovery/reference sources only. Verify mobile vs PC, region, season, and build before import.
+- Initial discovery leads:
+  - Official Delta Force mobile launch/content announcement: https://www.playdeltaforce.com/en/m_detail.html?content_id=398acb0aa0a65a4552a824eaf4b25e64fe1e&father_content_id=398acb0aa0a65a4552a824eaf4b25e64fe1e
+  - Official mobile App Store listing: https://apps.apple.com/us/app/delta-force/id6451399877
+  - DFTTK reference: https://dfttk.com/demolition/library and https://dfttk.com/demolition/builder
+  - DFLoadout reference: https://dfloadout.gg/zh
+- These are discovery leads, not proof that all data is current or mobile-specific. Validate each data record independently.
 
-## Acceptance criteria for first usable iOS beta
+## First playable iOS beta acceptance criteria
+- Installs and launches on iPhone; enters a playable first-person single-player range.
+- Player can move, look, aim, fire, reload, change stance, and peek using touch controls.
+- At least a small, verified set of Delta Force Mobile weapons and attachment combinations is implemented; no invented placeholder data presented as real.
+- Targets react to hits; every shot is logged and a recoil/trajectory report is generated automatically.
+- Player stance and exposure are tracked during play and shown in a drill score.
+- One original training environment includes lanes, distance markers, and cover positions based on verified reference dimensions/relationships where available.
 - No ad-related SDK, dependency, UI, network request, or monetization code.
-- User can select an actual Delta Force Mobile weapon/build and run a controlled practice drill.
-- User can import a screenshot/video and see a recoil trajectory/grouping analysis with confidence and limitations.
-- User can review a clip and annotate stance/peek/exposure observations frame by frame.
-- All records are versioned and traceable to sources; unsupported values remain visibly unverified.
-- Offline practice and history work in airplane mode.
-- Tests cover trajectory extraction, coordinate calibration, confidence scoring, data-version separation, and position-observation review.
-- CI builds the iOS app; device testing is required before claiming iOS release readiness.
+- Offline play and history work in airplane mode.
+- Automated tests cover recoil determinism, shot event recording, stance/exposure calculation, weapon-data version separation, and save/load.
+- CI produces an iOS build artifact where signing permits; actual device testing is required before claiming release readiness.
 
-## Initial implementation order
-1. iOS app shell and no-ad policy checks.
-2. Delta Force Mobile catalog schema and source/provenance pipeline.
-3. Recoil/trajectory screenshot analysis.
-4. Video review and position/身位 annotation.
-5. Practice drills tied to actual weapon/build/map/range records.
-6. Repeatability scoring and personal optimization.
+## Implementation order
+1. Replace companion-app assumptions with a playable iOS FPS game architecture and touch-control prototype.
+2. Implement player controller, camera, weapon handling, firing, reload, targets, and shot-event recording.
+3. Implement data-driven Delta Force Mobile weapon/attachment catalogue with provenance.
+4. Implement deterministic recoil profiles and live trajectory analysis.
+5. Implement stance, lean/peek, cover, and exposure scoring.
+6. Build map-specific original training environments and AI drills.
+7. Add sensitivity/device calibration, progression, and cross-version regression tests.
